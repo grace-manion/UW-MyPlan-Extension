@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+    <title>DawgPlan instructor reviews</title>
+    <link rel="stylesheet" href="/review.css">
+    <script src="/review.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">DAWGPLAN · PROTOTYPE</p>
+        <h1 id="professor-name">Instructor reviews</h1>
+        <p id="professor-department" class="muted"></p>
+        <p class="prototype-note">
+          Only curated instructors with a stable DawgPlan ID can receive reviews.
+          Every submission is screened and stays private until a moderator approves it.
+        </p>
+      </header>
+
+      <section aria-labelledby="ratings-heading" class="panel">
+        <h2 id="ratings-heading">Approved ratings</h2>
+        <p id="aggregate" class="muted">Loading approved reviews…</p>
+        <div id="summary" class="summary" hidden></div>
+        <h3>Published reviews</h3>
+        <div id="reviews" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="submit-heading" class="panel">
+        <h2 id="submit-heading">Share a course experience</h2>
+        <p>Ratings are integer values. Workload is your estimate of hours per week, not a rating.</p>
+        <form id="review-form">
+          <label for="teaching">Teaching <span>(1 = lowest, 5 = highest)</span></label>
+          <select id="teaching" name="teachingRating" required>
+            <option value="" selected disabled>Choose 1–5</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option>
+          </select>
+
+          <label for="grading">Grading <span>(1 = least clear/fair, 5 = clearest/fair)</span></label>
+          <select id="grading" name="gradingRating" required>
+            <option value="" selected disabled>Choose 1–5</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option>
+          </select>
+
+          <label for="difficulty">Difficulty <span>(1 = easiest, 5 = most difficult)</span></label>
+          <select id="difficulty" name="difficultyRating" required>
+            <option value="" selected disabled>Choose 1–5</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option>
+          </select>
+
+          <label for="hours">Estimated workload <span>(0–20 hours per week)</span></label>
+          <input id="hours" name="hoursPerWeek" type="number" min="0" max="20" step="1"
+            aria-describedby="hours-help" required>
+          <p id="hours-help" class="field-help">Enter your weekly estimate for this course; this is not a rating.</p>
+
+          <label for="comment">Course-related comment <span>(optional, up to 2,000 characters)</span></label>
+          <textarea id="comment" name="comment" maxlength="2000" rows="5"
+            aria-describedby="comment-help"></textarea>
+          <p id="comment-help" class="field-help">
+            Share only firsthand teaching or course feedback. Abusive or hateful language,
+            threats, personal information, and unsupported allegations are not allowed.
+            Comments are screened before submission and reviewed before publication.
+          </p>
+
+          <label class="attestation">
+            <input id="firsthand" name="firsthandAttestation" type="checkbox" required>
+            I took a course with this instructor and this review reflects my firsthand experience.
+          </label>
+
+          <div id="turnstile-container" aria-hidden="true"></div>
+          <button id="submit-button" type="submit" disabled>Submit for moderation</button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <p class="footer-note">Do not include names or identifying details about yourself or others.</p>
+    </main>
+  </body>
+</html>

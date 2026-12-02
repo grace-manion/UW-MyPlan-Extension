@@ -99,20 +99,43 @@
     badge.className = "dp-badge";
     badge.tabIndex = 0;
     badge.setAttribute("aria-label", result.ambiguous
-      ? "DawgPlan: ambiguous sample records"
-      : result.found ? "DawgPlan: sample record" : "DawgPlan: no sample match");
+      ? result.demo === false ? "DawgPlan: ambiguous curated records" : "DawgPlan: ambiguous sample records"
+      : result.found
+        ? result.demo === false ? "DawgPlan: curated instructor" : "DawgPlan: sample record"
+        : "DawgPlan: no sample match");
     badge.textContent = result.ambiguous ? "DawgPlan · ambiguous"
-      : result.found ? "DawgPlan · sample" : "DawgPlan · no match";
+      : result.found
+        ? result.demo === false ? "DawgPlan · instructor" : "DawgPlan · sample"
+        : "DawgPlan · no match";
 
     const card = document.createElement("span");
     card.className = "dp-card";
     if (result.ambiguous) {
-      card.textContent = "Multiple demo records match this name. No record was selected.";
+      card.textContent = result.demo === false
+        ? "Multiple curated records match this name. No instructor was selected."
+        : "Multiple demo records match this name. No record was selected.";
     } else if (result.found) {
       const department = result.department ? ` · ${result.department}` : "";
-      card.textContent = `Sample directory match${department}. No rating data is available.`;
+      card.textContent = result.demo === false
+        ? `Curated instructor directory match${department}.`
+        : `Sample directory match${department}. No rating data is available.`;
     } else {
       card.textContent = "No match in the DawgPlan demo directory.";
+    }
+
+    if (result.professorId && result.demo !== true) {
+      const reviewButton = document.createElement("button");
+      reviewButton.className = "dp-review-button";
+      reviewButton.type = "button";
+      reviewButton.textContent = "Reviews";
+      reviewButton.setAttribute("aria-label", `View or submit reviews for ${result.name}`);
+      reviewButton.addEventListener("click", () => {
+        chrome.runtime.sendMessage({
+          type: "dp:open-review",
+          professorId: result.professorId,
+        }).catch(() => {});
+      });
+      card.append(document.createElement("br"), reviewButton);
     }
 
     wrapper.append(badge, card);

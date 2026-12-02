@@ -4,7 +4,7 @@ import { findByNormalizedName } from "./seed-data-source.js";
 export const FOUND_TTL_SECONDS = 7 * 24 * 60 * 60;
 export const NOT_FOUND_TTL_SECONDS = 60 * 60;
 
-const CACHE_PREFIX = "dawgplan:professor:";
+const CACHE_PREFIX = "dawgplan:v2:professor:";
 
 export async function lookupProfessors(
   names,
@@ -22,18 +22,17 @@ export async function lookupProfessors(
   const resultByKey = new Map();
   for (const [key, name] of namesByKey) {
     const cacheKey = `${CACHE_PREFIX}${key}`;
-    let result = await readCached(cache, cacheKey, key, logger);
+    let result = await readCached(cache, cacheKey, logger);
     if (result) {
-      logger.info(`Professor lookup cache HIT for ${key}`);
+      logger.info("Professor lookup cache HIT");
     } else {
-      logger.info(`Professor lookup cache MISS for ${key}`);
-      result = { ...dataSource(key, name), name };
+      logger.info("Professor lookup cache MISS");
+      result = { ...await dataSource(key, name), name };
       await writeCached(
         cache,
         cacheKey,
         result,
         result.found ? FOUND_TTL_SECONDS : NOT_FOUND_TTL_SECONDS,
-        key,
         logger,
       );
     }
@@ -46,7 +45,7 @@ export async function lookupProfessors(
   });
 }
 
-async function readCached(cache, cacheKey, nameKey, logger) {
+async function readCached(cache, cacheKey, logger) {
   if (!cache) {
     return null;
   }
@@ -66,18 +65,18 @@ async function readCached(cache, cacheKey, nameKey, logger) {
     }
     return result;
   } catch (error) {
-    logger.warn(`Professor cache read failed open for ${nameKey}`, error);
+    logger.warn("Professor cache read failed open", error);
     return null;
   }
 }
 
-async function writeCached(cache, cacheKey, result, ttl, nameKey, logger) {
+async function writeCached(cache, cacheKey, result, ttl, logger) {
   if (!cache) {
     return;
   }
   try {
     await cache.put(cacheKey, JSON.stringify(result), { expirationTtl: ttl });
   } catch (error) {
-    logger.warn(`Professor cache write failed open for ${nameKey}`, error);
+    logger.warn("Professor cache write failed open", error);
   }
 }
