@@ -1,0 +1,41 @@
+.dp-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.4em;
+  vertical-align: middle;
+  font: 12px/1.35 system-ui, sans-serif;
+}
+
+.dp-badge {
+  display: inline-block;
+  border: 1px solid #b7c8e8;
+  border-radius: 999px;
+  padding: 2px 7px;
+  background: #f0f5ff;
+  color: #173b71;
+  cursor: help;
+  white-space: nowrap;
+}
+
+.dp-card {
+  position: absolute;
+  z-index: 2147483647;
+  top: calc(100% + 5px);
+  left: 0;
+  display: none;
+  width: max-content;
+  max-width: 280px;
+  border: 1px solid #b7c8e8;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #1f2328;
+  box-shadow: 0 4px 14px rgb(31 35 40 / 18%);
+  white-space: normal;
+}
+
+.dp-wrap:hover .dp-card,
+.dp-wrap:focus-within .dp-card {
+  display: block;
+}

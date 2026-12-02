@@ -1,0 +1,17 @@
+*.log
+.env
+.env.*
+!.env.example
+target/
+out/
+.idea/
+.vscode/
+*.iml
+*.class
+*.jar
+*.war
+*.nar
+hs_err_pid*
+replay_pid*
+.DS_Store
+extension/*.pem
