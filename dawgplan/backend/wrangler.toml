@@ -1,0 +1,12 @@
+name = "dawgplan-api"
+main = "src/index.js"
+compatibility_date = "2025-03-01"
+workers_dev = true
+
+[vars]
+CORS_ALLOWED_ORIGINS = "http://localhost:3000,http://localhost:8787,chrome-extension://*"
+
+# Create a KV namespace and add the returned ID here before deploying:
+# [[kv_namespaces]]
+# binding = "PROFESSOR_CACHE"
+# id = "YOUR_KV_NAMESPACE_ID"

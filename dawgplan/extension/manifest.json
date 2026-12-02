@@ -6,7 +6,7 @@
   "permissions": [],
   "host_permissions": [
     "https://myplan.uw.edu/*",
-    "http://localhost:8080/*"
+    "http://localhost:8787/*"
   ],
   "background": {
     "service_worker": "background.js"

@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 target/
+node_modules/
+.wrangler/
+.dev.vars
 out/
 .idea/
 .vscode/

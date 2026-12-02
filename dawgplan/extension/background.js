@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/professors/lookup";
+const API_URL = "http://localhost:8787/api/professors/lookup";
 const REQUEST_TIMEOUT_MS = 4000;
 
 function isValidNameBatch(names) {
