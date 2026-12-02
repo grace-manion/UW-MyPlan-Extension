@@ -1,0 +1,16 @@
+{
+  "professors": [
+    {"name": "Ada Example", "department": "Computer Science"},
+    {"name": "Morgan Sample", "department": "Mathematics"},
+    {"name": "Riley Placeholder", "department": "Biology"},
+    {"name": "Casey Demo", "department": "History"},
+    {"name": "Taylor Fiction", "department": "English"},
+    {"name": "Jamie Mock", "department": "Chemistry"},
+    {"name": "Quinn Test", "department": "Physics"},
+    {"name": "Alex Prototype", "department": "Psychology"},
+    {"name": "Sam Exampleton", "department": "Sociology"},
+    {"name": "Robin Sampleton", "department": "Political Science"},
+    {"name": "Jordan Sample", "department": "Mathematics"},
+    {"name": "Jordan Sample", "department": "Biology"}
+  ]
+}
