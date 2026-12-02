@@ -39,3 +39,19 @@
 .dp-wrap:focus-within .dp-card {
   display: block;
 }
+
+.dp-review-button {
+  margin-block-start: 6px;
+  border: 1px solid #0969da;
+  border-radius: 4px;
+  padding: 3px 8px;
+  background: #0969da;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.dp-review-button:focus-visible {
+  outline: 2px solid #0550ae;
+  outline-offset: 2px;
+}
